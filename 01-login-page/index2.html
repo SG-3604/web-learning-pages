@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美化版-登录页面</title>
+  <!-- 引入免费图标库Font Awesome（直接用CDN，无需本地下载） -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "微软雅黑", sans-serif;
+      /* 所有元素加过渡，动效更平滑（新手小技巧） */
+      transition: all 0.3s ease;
+    }
+
+    /* 1. 渐变背景（替代纯色，可自行调整颜色） */
+    body {
+      background: linear-gradient(120deg, #e0f7fa, #f5faff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* 2. 精致登录卡片（更大圆角+多层阴影，更有质感） */
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      padding: 30px;
+      background-color: #fff;
+      border-radius: 12px;
+      /* 多层阴影：外阴影+轻微内阴影，提升层次感 */
+      box-shadow: 0 4px 20px rgba(64, 158, 255, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+      /* 3. 登录框淡入动画（页面加载时触发） */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    /* 淡入动画关键帧（纯CSS，无JS） */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 24px;
+      /* 标题轻微加粗，不生硬 */
+      font-weight: 600;
+    }
+
+    /* 4. 输入框组：相对定位（用于放图标） */
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* 输入框图标样式（绝对定位，靠左） */
+    .input-group i {
+      position: absolute;
+      left: 12px;
+      top: 42px;
+      color: #999;
+      font-size: 16px;
+    }
+
+    /* 5. 输入框美化：缩进内边距（避开图标）+焦点浮动 */
+    .input-group input {
+      width: 100%;
+      height: 45px;
+      /* 左侧内边距留空，避开图标 */
+      padding: 0 12px 0 38px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    /* 输入框焦点：边框变蓝+轻微上浮+阴影 */
+    .input-group input:focus {
+      border-color: #409eff;
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(64, 158, 255, 0.15);
+    }
+
+    /* 6. 记住密码+忘记密码 布局（Flex左右对齐） */
+    .login-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    /* 复选框美化（轻微调整大小） */
+    .login-option input {
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .login-option label {
+      color: #666;
+      cursor: pointer;
+    }
+
+    /* 超链接美化（去掉下划线+统一颜色） */
+    .login-option a {
+      color: #409eff;
+      text-decoration: none;
+    }
+
+    /* 链接hover：颜色加深+下划线 */
+    .login-option a:hover {
+      color: #337ecc;
+      text-decoration: underline;
+    }
+
+    /* 7. 渐变登录按钮+hover缩放动效 */
+    .login-btn {
+      width: 100%;
+      height: 48px;
+      /* 按钮渐变背景（蓝到浅蓝） */
+      background: linear-gradient(90deg, #409eff, #66b1ff);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* 按钮hover：渐变反转+轻微缩放+阴影加深 */
+    .login-btn:hover {
+      background: linear-gradient(90deg, #66b1ff, #409eff);
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(64, 158, 255, 0.2);
+    }
+
+    /* 按钮点击：恢复原大小，反馈更明显 */
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 8. 底部注册入口（居中+柔和样式） */
+    .login-register {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .login-register a {
+      color: #409eff;
+      text-decoration: none;
+      margin-left: 4px;
+      font-weight: 500;
+    }
+
+    .login-register a:hover {
+      color: #337ecc;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="login-box">
+  <h2>用户登录</h2>
+  <form action="" method="post">
+    <!-- 用户名输入组 + 图标 -->
+    <div class="input-group">
+      <label for="username">用户名</label>
+      <i class="fas fa-user"></i> <!-- 用户图标 -->
+      <input type="text" id="username" placeholder="请输入用户名/手机号/邮箱" required>
+    </div>
+    <!-- 密码输入组 + 图标 -->
+    <div class="input-group">
+      <label for="password">密码</label>
+      <i class="fas fa-lock"></i> <!-- 锁图标 -->
+      <input type="password" id="password" placeholder="请输入6-16位密码" required>
+    </div>
+    <!-- 记住密码+忘记密码 -->
+    <div class="login-option">
+      <div>
+        <input type="checkbox" id="remember">
+        <label for="remember">记住密码</label>
+      </div>
+      <a href="#">忘记密码？</a>
+    </div>
+    <!-- 登录按钮 -->
+    <button type="submit" class="login-btn">立即登录</button>
+    <!-- 注册入口 -->
+    <div class="login-register">
+      还没有账号？<a href="#">立即注册</a>
+    </div>
+  </form>
+</div>
+</body>
+</html>

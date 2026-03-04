@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 适配手机端，新手必加的视口标签 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新手练习-登录页面</title>
+  <style>
+    /* 1. 重置浏览器默认样式（新手重点：消除边距、统一盒模型） */
+    * {
+      margin: 0;
+      padding: 0;
+      /* 盒模型：宽高包含边框和内边距，避免布局错乱 */
+      box-sizing: border-box;
+      font-family: "微软雅黑", sans-serif;
+    }
+
+    /* 2. 页面整体样式：背景+垂直水平居中（Flex核心用法） */
+    body {
+      /* 浅灰色背景，柔和不刺眼 */
+      background-color: #f5f5f5;
+      /* Flex实现整个页面的登录框居中，新手必学 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* 最小高度占满屏幕，保证垂直居中 */
+      min-height: 100vh;
+    }
+
+    /* 3. 登录容器样式（卡片感：圆角+阴影） */
+    .login-box {
+      /* 宽度适配，电脑端350px，手机端自适应 */
+      width: 100%;
+      max-width: 350px;
+      /* 内边距，让内容和边框有距离 */
+      padding: 25px;
+      /* 白色背景 */
+      background-color: #fff;
+      /* 圆角，弱化直角（新手常用） */
+      border-radius: 8px;
+      /* 轻微阴影，增加立体感，数值可自行调整 */
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 4. 登录标题样式 */
+    .login-box h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    /* 5. 输入框组样式（每个输入框+标签为一组） */
+    .input-group {
+      /* 每组之间的下外边距 */
+      margin-bottom: 18px;
+    }
+
+    /* 6. 标签样式 */
+    .input-group label {
+      /* 块级元素，独占一行 */
+      display: block;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* 7. 输入框核心样式（美化+聚焦效果） */
+    .input-group input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      /* 浅灰色边框 */
+      border: 1px solid #e5e5e5;
+      border-radius: 4px;
+      /* 去掉输入框默认的聚焦外边框 */
+      outline: none;
+      font-size: 14px;
+    }
+
+    /* 输入框聚焦：边框变蓝色，新手交互必做 */
+    .input-group input:focus {
+      border-color: #409eff;
+    }
+
+    /* 8. 登录按钮样式 */
+    .login-btn {
+      width: 100%;
+      height: 44px;
+      background-color: #409eff;
+      color: #fff;
+      /* 去掉按钮默认边框 */
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      /* 鼠标移上去变手型 */
+      cursor: pointer;
+      /* 禁止按钮文字被选中 */
+      user-select: none;
+    }
+
+    /* 按钮hover：背景加深，交互反馈 */
+    .login-btn:hover {
+      background-color: #337ecc;
+    }
+  </style>
+</head>
+<body>
+<!-- 登录容器 -->
+<div class="login-box">
+  <h2>用户登录</h2>
+  <!-- 登录表单（新手重点：form标签+input类型） -->
+  <form action="" method="post">
+    <!-- 用户名输入组 -->
+    <div class="input-group">
+      <label for="username">用户名</label>
+      <!-- id和for关联，点击标签聚焦输入框，新手细节 -->
+      <input type="text" id="username" placeholder="请输入用户名" required>
+    </div>
+    <!-- 密码输入组 -->
+    <div class="input-group">
+      <label for="password">密码</label>
+      <!-- type="password" 密码密文显示 -->
+      <input type="password" id="password" placeholder="请输入密码" required>
+    </div>
+    <!-- 登录按钮 -->
+    <button type="submit" class="login-btn">登录</button>
+  </form>
+</div>
+</body>
+</html>
