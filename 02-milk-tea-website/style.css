@@ -1,0 +1,231 @@
+/* 全局默认样式清除 */
+* {
+  margin: 0; /* 清除所有标签的默认外边距 */
+  padding: 0; /* 清除所有标签的默认内边距 */
+  box-sizing: border-box; /* 盒模型设置：内边距和边框不会撑大盒子宽度，新手必加 */
+}
+
+/* 全局body样式 */
+body {
+  font-family: "Microsoft YaHei", sans-serif; /* 统一页面字体 */
+  background-color: #fff9f9; /* 页面背景色，温柔的浅粉色，适配奶茶店风格 */
+  color: #333; /* 全局默认文字颜色 */
+}
+
+/* 清除列表默认样式 */
+ul {
+  list-style: none;
+}
+
+/* 统一图片样式 */
+img {
+  width: 100%; /* 图片宽度和父盒子一致 */
+  display: block; /* 清除图片底部默认的空白间隙 */
+}
+/* 导航栏外层容器 */
+.header {
+  background-color: #fff; /* 导航栏白色背景 */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 底部阴影，增加层次感 */
+  position: sticky; /* 粘性定位：滚动时固定在页面顶部 */
+  top: 0; /* 固定在顶部0px的位置 */
+  z-index: 99; /* 提高层级，确保导航栏不会被其他内容覆盖 */
+}
+
+/* 导航栏内层容器，控制宽度和居中 */
+.nav {
+  width: 90%; /* 宽度占页面90%，左右留白 */
+  margin: 0 auto; /* 水平居中 */
+  display: flex; /* Flex布局，实现左右对齐 */
+  justify-content: space-between; /* 左右两端对齐 */
+  align-items: center; /* 垂直居中 */
+  height: 70px; /* 导航栏高度 */
+}
+
+/* logo样式 */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff7d94; /* 品牌主色，温柔的粉色 */
+}
+
+/* 导航菜单样式 */
+.menu {
+  display: flex; /* 菜单横向排列 */
+  gap: 30px; /* 菜单项之间的间距 */
+  font-size: 16px;
+  cursor: pointer; /* 鼠标悬浮时显示手型 */
+}
+
+/* 菜单项hover效果 */
+.menu li:hover {
+  color: #ff7d94; /* 悬浮时变成品牌主色 */
+  transition: color 0.3s; /* 颜色变化加过渡动画，更流畅 */
+}
+/* Banner外层容器 */
+/* Banner外层容器 */
+.banner {
+  height: 400px; /* Banner高度 */
+  display: flex; /* Flex布局，实现内容居中 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  text-align: center; /* 文字居中 */
+  color: white; /* 文字白色 */
+  position: relative; /* 相对定位，作为伪元素的父级 */
+  overflow: hidden; /* 隐藏图片溢出部分 */
+}
+
+/* 独立图片样式 */
+.banner-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 图片不变形、铺满容器 */
+  object-position: center; /* 图片居中 */
+  z-index: 0; /* 置于底层 */
+}
+
+/* 背景遮罩层，让文字更清晰 */
+.banner::before {
+  content: ""; /* 伪元素必须加content属性 */
+  position: absolute; /* 绝对定位，覆盖整个Banner */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.3); /* 黑色半透明遮罩，透明度0.3 */
+  z-index: 1;
+}
+
+/* Banner文字容器 */
+.banner-text {
+  position: relative; /* 相对定位，提高层级，显示在遮罩层上方 */
+  z-index: 2;
+}
+
+/* 标题样式 */
+.banner-text h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* 副标题样式 */
+.banner-text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 10px 25px; /* 内边距，控制按钮大小 */
+  background-color: #ff7d94; /* 按钮背景色，品牌主色 */
+  border: none; /* 清除默认边框 */
+  border-radius: 30px; /* 圆角，做成胶囊形状 */
+  color: white; /* 按钮文字白色 */
+  font-size: 16px;
+  cursor: pointer; /* 鼠标悬浮手型 */
+  transition: background-color 0.3s; /* 背景色变化过渡动画 */
+}
+
+/* 按钮hover效果 */
+.btn:hover {
+  background-color: #ff5c7c; /* 悬浮时颜色加深，增加交互感 */
+}
+/* 产品区域外层容器 */
+.product {
+  width: 90%; /* 宽度和导航栏统一 */
+  margin: 60px auto; /* 上下外边距60px，水平居中 */
+}
+
+/* 区域标题容器 */
+.title {
+  text-align: center; /* 标题居中 */
+  margin-bottom: 40px; /* 标题和产品列表的间距 */
+}
+
+/* 标题样式 */
+.title h2 {
+  font-size: 28px;
+  color: #444;
+  position: relative; /* 相对定位，作为下划线伪元素的父级 */
+  display: inline-block; /* 宽度和文字一致，方便下划线居中 */
+}
+
+/* 标题下划线，用伪元素实现 */
+.title h2::after {
+  content: "";
+  width: 60%; /* 下划线宽度为文字的60% */
+  height: 3px; /* 下划线高度 */
+  background-color: #ff7d94; /* 下划线颜色，品牌主色 */
+  position: absolute;
+  bottom: -8px; /* 下划线在文字下方8px */
+  left: 20%; /* 左右各留20%，实现居中 */
+  border-radius: 3px; /* 下划线圆角 */
+}
+
+/* 产品列表容器 */
+.product-list {
+  display: flex; /* Flex布局，实现卡片横向排列 */
+  flex-wrap: wrap; /* 超出屏幕宽度自动换行，适配不同屏幕 */
+  gap: 20px; /* 卡片之间的间距 */
+  justify-content: center; /* 卡片水平居中 */
+}
+
+/* 产品卡片样式 */
+.card {
+  width: 280px; /* 卡片固定宽度 */
+  background-color: white; /* 卡片白色背景 */
+  border-radius: 12px; /* 卡片圆角 */
+  overflow: hidden; /* 隐藏超出圆角的内容 */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08); /* 卡片阴影，增加立体感 */
+  transition: transform 0.3s; /* 上浮动画过渡 */
+}
+
+/* 卡片hover效果 */
+.card:hover {
+  transform: translateY(-5px); /* 悬浮时向上移动5px，实现上浮效果 */
+}
+
+/* 卡片内图片样式 */
+.card img {
+  height: 180px; /* 图片固定高度 */
+  object-fit: cover; /* 图片覆盖容器，不变形 */
+}
+
+/* 产品名称样式 */
+.card h3 {
+  font-size: 18px;
+  padding: 10px 15px 5px; /* 内边距，上下左右留白 */
+}
+
+/* 产品介绍样式 */
+.card p {
+  font-size: 14px;
+  color: #666; /* 次要文字用浅灰色，降低视觉权重 */
+  padding: 0 15px 10px;
+}
+
+/* 产品价格样式 */
+.price {
+  display: inline-block;
+  padding: 5px 15px 15px;
+  color: #ff7d94; /* 价格用品牌主色，突出显示 */
+  font-weight: bold;
+  font-size: 16px;
+}
+/* 页脚外层容器 */
+.footer {
+  background-color: #333; /* 深色背景，和页面主体区分 */
+  color: white; /* 文字白色 */
+  text-align: center; /* 文字居中 */
+  padding: 30px 0; /* 上下内边距 */
+  margin-top: 40px; /* 和产品区域的间距 */
+}
+
+/* 页脚文字样式 */
+.footer p {
+  margin-bottom: 8px; /* 两行文字之间的间距 */
+  font-size: 14px;
+}
+
