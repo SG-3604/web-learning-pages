@@ -1,0 +1,768 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "微软雅黑", Arial, sans-serif;
+}
+
+body {
+  color: #333;
+  background-color: #f8f9fa;
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 按钮通用样式 */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4e9af1;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background-color: #3a86d8;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  background-color: #2d74c7;
+}
+
+/* 板块标题通用样式 */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-top: 60px;
+}
+
+.section-title h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.title-line {
+  width: 80px;
+  height: 3px;
+  background-color: #4e9af1;
+  margin: 0 auto;
+}
+
+/* 导航栏样式 */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  transition: background-color 0.3s ease;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4e9af1;
+  text-decoration: none;
+}
+
+/* 汉堡菜单（移动端） */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* 导航链接 */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: #4e9af1;
+  border-bottom: 2px solid #4e9af1;
+}
+
+/* 导航右侧功能区 */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px 0 0 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box button {
+  padding: 8px 15px;
+  background-color: #4e9af1;
+  color: #fff;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+}
+
+.cart a {
+  font-size: 20px;
+  color: #333;
+  position: relative;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff4d4d;
+  color: #fff;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+/* 轮播图样式 */
+.banner {
+  margin-top: 80px;
+  position: relative;
+  overflow: hidden;
+  height: 500px;
+}
+
+.banner-slides {
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-text {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px 40px;
+  border-radius: 10px;
+}
+
+.slide-text h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.slide-text p {
+  font-size: 18px;
+}
+
+/* 轮播箭头 */
+.banner-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 10;
+}
+
+.banner-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+/* 轮播指示器 */
+.banner-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+.indicator {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.indicator.active {
+  background: #4e9af1;
+}
+
+/* 特色服务板块 */
+.services {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.service-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.service-card p {
+  padding: 0 15px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* 热门商品区域 */
+.products {
+  padding: 60px 0;
+  background-color: #f8f9fa;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.product-card .price {
+  font-size: 20px;
+  color: #ff4d4d;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* 宠物展示区 */
+.pets {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.pet-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.pet-card:hover {
+  transform: translateY(-5px);
+}
+
+.pet-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.pet-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.pet-card .pet-info {
+  padding: 0 15px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* 客户评价板块 */
+.reviews {
+  padding: 60px 0;
+  background-color: #f8f9fa;
+  position: relative;
+}
+
+.reviews-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.reviews-wrapper {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s ease;
+}
+
+.review-card {
+  flex: 0 0 calc(25% - 22.5px);
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.review-card h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.stars {
+  color: #ffcc00;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.review-card p {
+  color: #666;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* 评价切换箭头 */
+.review-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #333;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.prev-review {
+  left: 20px;
+}
+
+.next-review {
+  right: 20px;
+}
+
+/* 联系与位置信息 */
+.contact {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.contact-content {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.contact-info p {
+  font-size: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+}
+
+.contact-map {
+  flex: 1;
+}
+
+.contact-map img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 页脚样式 */
+.footer {
+  background-color: #333;
+  color: #fff;
+  padding: 60px 0 20px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.footer-nav h4, .footer-social h4, .footer-subscribe h4 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #4e9af1;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.footer-nav ul {
+  list-style: none;
+}
+
+.footer-nav li {
+  margin-bottom: 10px;
+}
+
+.footer-nav a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #4e9af1;
+}
+
+.social-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.1);
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.subscribe-tip {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  color: #ccc;
+}
+
+/* 响应式设计 - 平板（768px） */
+@media (max-width: 768px) {
+  /* 导航栏 */
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    transition: left 0.3s ease;
+    z-index: 998;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  /* 轮播图 */
+  .banner {
+    height: 350px;
+  }
+
+  .slide-text h2 {
+    font-size: 24px;
+  }
+
+  .slide-text p {
+    font-size: 16px;
+  }
+
+  /* 服务板块 */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 商品板块 */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 宠物板块 */
+  .pets-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 评价板块 */
+  .review-card {
+    flex: 0 0 calc(50% - 15px);
+  }
+
+  /* 联系板块 */
+  .contact-content {
+    flex-direction: column;
+  }
+
+  /* 页脚 */
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 响应式设计 - 手机（480px） */
+@media (max-width: 480px) {
+  /* 轮播图 */
+  .banner {
+    height: 250px;
+  }
+
+  .slide-text {
+    padding: 10px 20px;
+  }
+
+  .slide-text h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .slide-text p {
+    font-size: 14px;
+  }
+
+  /* 服务板块 */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 商品板块 */
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 宠物板块 */
+  .pets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 评价板块 */
+  .review-card {
+    flex: 0 0 100%;
+  }
+
+  /* 页脚 */
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+  }
+}
+
+/* 滚动时导航栏样式变化 */
+.navbar.scrolled {
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 提示框样式 */
+.toast {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+}
